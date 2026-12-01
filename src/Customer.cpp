@@ -1,5 +1,10 @@
 #include "Customer.h"
+#include "Inventory.h"
+#include "CartItem.h"
+#include "Exceptions.h"
+#include "Order.h"
 #include <iostream>
+#include <ctime>
 
 using namespace std;
 
@@ -31,17 +36,35 @@ void Customer::browseProducts(Inventory& inv) {
     inv.displayAllProducts();
 }
 
+// void Customer::addToCart(const Product& prod, int qty) {
+//     cart.addItem(prod, qty);
+// }
 void Customer::addToCart(const Product& prod, int qty) {
-    cart.addItem(prod, qty);
+    CartItem item(prod.getProductID(), prod.getName(), prod.getPrice(), qty);
+    cart.addItem(item);
 }
-
 void Customer::removeFromCart(const string& prodID) {
     cart.removeItem(prodID);
 }
 
+// Order Customer::placeOrder(Inventory& inv) {
+//     // Deduct purchased quantities from inventory and build the Order
+//     Order newOrder = cart.checkout(userID, inv);
+//     return newOrder;
+// }
 Order Customer::placeOrder(Inventory& inv) {
-    // Deduct purchased quantities from inventory and build the Order
-    Order newOrder = cart.checkout(userID, inv);
+    if (cart.isEmpty()) {
+        throw ShopException("Cannot place order: shopping cart is empty.");
+    }
+
+    for (const CartItem& item : cart.getItems()) {
+        inv.reduceStock(item.getProductID(), item.getQuantity());
+    }
+
+    string orderID = "ORD-" + userID + "-" + to_string(time(nullptr));
+    Order newOrder(orderID, userID, cart.getItems(), "Confirmed");
+
+    cart.clearCart();
     return newOrder;
 }
 

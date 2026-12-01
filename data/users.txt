@@ -1,0 +1,6 @@
+Admin|20253695|Dodoro|dodoro@example.com|17655109416573381339
+Customer|20253688|pakuwal|pakuwal@admin.com|13429594962469430368
+Customer|aayush|aayushi|aayush@admin.com|7641432835652360971
+Customer|dodoro|aayush|ayush123@gmail.com|7899204371575359974
+Admin|05|1|22|114672191463339127
+Customer|722093|pastor|11|8832308542017959627
